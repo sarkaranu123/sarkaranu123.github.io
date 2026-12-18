@@ -4,16 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anubhab Sarkar | Mechanical Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0b1120;
-      --bg-card: #131c31;
-      --bg-card-hover: #1a2642;
+      --bg-dark: #070b14;
+      --bg-card: rgba(15, 23, 42, 0.65);
+      --bg-card-hover: rgba(30, 41, 59, 0.85);
       --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.25);
-      --text-main: #f1f5f9;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.3);
+      --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --border: #1e293b;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(56, 189, 248, 0.45);
     }
 
     * {
@@ -24,23 +29,33 @@
     }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--bg-dark);
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.65;
+      overflow-x: hidden;
       background-image:
-        linear-gradient(rgba(30, 41, 59, 0.25) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
-      background-size: 40px 40px;
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.1), transparent 35%),
+        linear-gradient(rgba(30, 41, 59, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      background-attachment: fixed;
     }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
     /* Navbar */
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 17, 32, 0.88);
-      backdrop-filter: blur(10px);
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: 1rem 5%;
       display: flex;
@@ -49,15 +64,18 @@
     }
 
     .logo {
-      font-size: 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
       color: var(--text-main);
       text-decoration: none;
+      letter-spacing: -0.5px;
     }
 
     .logo span {
-      color: var(--accent);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .nav-links {
@@ -69,16 +87,25 @@
     .nav-links a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 500;
       transition: color 0.2s;
+      position: relative;
     }
 
-    .nav-links a:hover {
-      color: var(--accent);
+    .nav-links a:hover { color: var(--text-main); }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.25s;
     }
+    .nav-links a:hover::after { width: 100%; }
 
-    /* Container */
     .container {
       max-width: 1120px;
       margin: 0 auto;
@@ -87,44 +114,87 @@
 
     /* Hero */
     .hero {
-      padding: 6rem 0 4.5rem;
-      text-align: left;
+      padding: 7rem 0 5rem;
+      position: relative;
     }
 
-    .badge-top {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.12);
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(56, 189, 248, 0.1);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 0.35rem 0.9rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.4rem 1rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
       font-weight: 800;
-      line-height: 1.15;
+      line-height: 1.12;
+      letter-spacing: -1px;
       margin-bottom: 1rem;
     }
 
-    .hero h1 span {
-      color: var(--accent);
+    .gradient-text {
+      background: linear-gradient(120deg, #38bdf8, #818cf8, #38bdf8);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 6s linear infinite;
     }
 
-    .hero p.tagline {
-      font-size: 1.25rem;
-      color: var(--text-muted);
-      max-width: 720px;
-      margin-bottom: 0.75rem;
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    .typewriter-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      color: var(--accent);
+      min-height: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
     }
 
     .hero p.subtitle {
-      font-size: 1rem;
-      color: #cbd5e1;
-      margin-bottom: 2rem;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 2.25rem;
     }
 
     .btn-group {
@@ -134,29 +204,33 @@
     }
 
     .btn {
-      padding: 0.75rem 1.5rem;
-      border-radius: 8px;
+      padding: 0.8rem 1.6rem;
+      border-radius: 10px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       text-decoration: none;
       transition: all 0.25s ease;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #0b1120;
-      box-shadow: 0 0 18px var(--accent-glow);
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #070b14;
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.28);
     }
 
     .btn-primary:hover {
-      background: #7dd3fc;
       transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.42);
     }
 
     .btn-outline {
       border: 1px solid var(--border);
       background: var(--bg-card);
+      backdrop-filter: blur(8px);
       color: var(--text-main);
     }
 
@@ -166,20 +240,26 @@
       transform: translateY(-2px);
     }
 
-    /* Section Headings */
+    /* Section */
     section {
-      padding: 4.5rem 0;
+      padding: 5rem 0;
       border-top: 1px solid var(--border);
     }
 
-    .section-title {
-      font-size: 1.9rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 0.4rem;
     }
 
-    .section-title span {
-      color: var(--accent);
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+      letter-spacing: -0.5px;
     }
 
     .section-desc {
@@ -188,151 +268,192 @@
       max-width: 680px;
     }
 
-    /* Stats Grid */
+    /* Stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 1.25rem;
-      margin-top: 1.75rem;
+      margin-top: 2rem;
     }
 
     .stat-card {
       background: var(--bg-card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.4rem;
+      border-radius: 14px;
+      padding: 1.6rem;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
     }
 
     .stat-card h3 {
-      font-size: 1.8rem;
-      color: var(--accent);
-      margin-bottom: 0.25rem;
+      font-size: 2.1rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.3rem;
     }
 
-    .stat-card p {
+    .stat-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 0.9rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
     }
 
-    /* Projects Grid */
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Projects */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 1.5rem;
     }
 
     .project-card {
       background: var(--bg-card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.6rem;
+      border-radius: 16px;
+      padding: 1.75rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.25s, border-color 0.25s, background 0.25s;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .project-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-      background: var(--bg-card-hover);
+      transform: translateY(-6px);
+      border-color: var(--border-accent);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 20px rgba(56, 189, 248, 0.08);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .project-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
     }
 
     .project-tag {
-      font-size: 0.78rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
       color: var(--accent);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 0.5rem;
+      background: rgba(56, 189, 248, 0.08);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
     }
 
-    .project-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.65rem;
-    }
-
-    .project-card p {
-      color: var(--text-muted);
-      font-size: 0.93rem;
-      margin-bottom: 1.2rem;
-    }
+    .project-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.65rem; }
+    .project-card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem; }
 
     .tech-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.25rem;
     }
 
     .tech-tag {
-      background: rgba(148, 163, 184, 0.12);
+      background: rgba(148, 163, 184, 0.08);
       color: #cbd5e1;
-      font-size: 0.78rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
       padding: 0.25rem 0.6rem;
       border-radius: 6px;
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      border: 1px solid rgba(148, 163, 184, 0.16);
     }
 
     .project-link {
       color: var(--accent);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
     }
-
-    .project-link:hover {
-      text-decoration: underline;
-    }
+    .project-link:hover { text-decoration: underline; }
 
     /* Timeline */
     .timeline {
-      border-left: 2px solid var(--border);
-      padding-left: 1.75rem;
+      border-left: 2px solid rgba(56, 189, 248, 0.25);
+      padding-left: 2rem;
       display: flex;
       flex-direction: column;
-      gap: 2rem;
+      gap: 2.2rem;
     }
 
     .timeline-item {
       position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      transition: border-color 0.25s;
     }
+
+    .timeline-item:hover { border-color: var(--border-accent); }
 
     .timeline-item::before {
       content: "";
       position: absolute;
-      left: -2.22rem;
-      top: 0.35rem;
+      left: -2.44rem;
+      top: 1.55rem;
       width: 12px;
       height: 12px;
       background: var(--accent);
       border-radius: 50%;
-      box-shadow: 0 0 10px var(--accent-glow);
+      box-shadow: 0 0 12px var(--accent-glow);
     }
 
     .timeline-date {
-      font-size: 0.85rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
       color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.25rem;
     }
 
-    .timeline-item h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .timeline-org {
-      color: #cbd5e1;
-      font-size: 0.92rem;
-      font-weight: 500;
-      margin-bottom: 0.45rem;
-    }
-
-    .timeline-item p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
+    .timeline-item h3 { font-size: 1.12rem; margin-bottom: 0.2rem; }
+    .timeline-org { color: #cbd5e1; font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem; }
+    .timeline-item p { color: var(--text-muted); font-size: 0.91rem; }
 
     /* Skills */
     .skills-grid {
@@ -343,30 +464,40 @@
 
     .skill-box {
       background: var(--bg-card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.35rem;
+      border-radius: 14px;
+      padding: 1.45rem;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .skill-box:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
     }
 
     .skill-box h3 {
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--accent);
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
+      font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Footer / Contact */
+    /* Contact */
     .contact-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.5rem;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.55));
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-accent);
+      border-radius: 20px;
+      padding: 3rem 2rem;
       text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
     .contact-box p {
       color: var(--text-muted);
-      max-width: 600px;
-      margin: 0.75rem auto 1.75rem;
+      max-width: 580px;
+      margin: 0.75rem auto 2rem;
     }
 
     footer {
@@ -374,24 +505,33 @@
       padding: 2rem 5%;
       border-top: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     @media (max-width: 768px) {
-      .nav-links {
-        display: none;
-      }
-      .hero {
-        padding: 4rem 0 3rem;
-      }
+      .nav-links { display: none; }
+      .hero { padding: 4.5rem 0 3rem; }
+      .timeline { padding-left: 1.5rem; }
+      .timeline-item::before { left: -1.94rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation -->
   <nav>
-    <a href="#" class="logo">Anubhab<span>.dev</span></a>
+    <a href="#" class="logo">&lt;Anubhab<span>.ME</span> /&gt;</a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
@@ -401,24 +541,30 @@
     </ul>
   </nav>
 
-  <!-- Hero Section -->
   <header class="container hero">
-    <span class="badge-top">Open to Summer 2027 Core R&amp;D Internships</span>
-    <h1>Hi, I'm <span>Anubhab Sarkar</span></h1>
-    <p class="tagline">Mechanical Engineering Undergraduate | EV Powertrains, Control Systems &amp; CAD/Simulation</p>
-    <p class="subtitle">3rd-year B.Tech at IIEST Shibpur (CGPA: 8.17) &bull; Former Summer Research Intern at IIT Madras (SMART Lab)</p>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      Open to Summer 2027 Core R&amp;D Internships
+    </div>
+    <h1>Hi, I'm <span class="gradient-text">Anubhab Sarkar</span></h1>
+    <div class="typewriter-line">
+      <span id="typewriter"></span><span class="cursor"></span>
+    </div>
+    <p class="subtitle">
+      3rd-year B.Tech Mechanical Engineering undergraduate at IIEST Shibpur (CGPA: 8.17) &bull; Former Summer Research Intern at IIT Madras (SMART Lab).
+    </p>
     <div class="btn-group">
-      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#projects" class="btn btn-primary">Explore Projects &darr;</a>
       <a href="https://github.com/sarkaranu123" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Profile &rarr;</a>
     </div>
   </header>
 
-  <!-- About Section -->
-  <section id="about">
+  <section id="about" class="reveal">
     <div class="container">
-      <h2 class="section-title">About <span>Me</span></h2>
+      <div class="section-eyebrow">01 / Overview</div>
+      <h2 class="section-title">About Me</h2>
       <p class="section-desc">
-        I am a 3rd-year B.Tech Mechanical Engineering student at the Indian Institute of Engineering Science and Technology (IIEST), Shibpur. My work focuses on forward-looking EV powertrain modeling, nonlinear vibration-driven robotics control, UAV conceptual sizing, and industrial waste heat recovery.
+        I work at the intersection of dynamic modeling, control systems, and mechanical design. From forward-looking EV powertrains and adaptive stick-slip robotics to VTOL UAV conceptual sizing and waste heat recovery, I enjoy turning physics into working simulations and hardware.
       </p>
       <div class="stats-grid">
         <div class="stat-card">
@@ -431,41 +577,58 @@
         </div>
         <div class="stat-card">
           <h3>5+</h3>
-          <p>Core Projects in EVs, UAVs, Robotics &amp; Thermodynamics</p>
+          <p>Core Projects in EVs, Robotics, UAVs &amp; Thermodynamics</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Projects Section -->
-  <section id="projects">
+  <section id="projects" class="reveal">
     <div class="container">
-      <h2 class="section-title">Featured <span>Projects</span></h2>
-      <p class="section-desc">Selected academic, research, and competition projects combining simulation, CAD modeling, and hardware prototyping.</p>
-      <div class="projects-grid">
+      <div class="section-eyebrow">02 / Engineering Work</div>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-desc">Filter through my academic, research, and competition projects across simulation, control, CAD, and thermodynamics.</p>
 
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="control">Control &amp; Simulink</button>
+        <button class="filter-btn" data-filter="cad">CAD &amp; Aero</button>
+        <button class="filter-btn" data-filter="thermo">Thermo &amp; Energy</button>
+      </div>
+
+      <div class="projects-grid">
         <!-- Project 1 -->
-        <div class="project-card">
+        <div class="project-card" data-category="control">
           <div>
-            <div class="project-tag">IIT Madras &bull; SMART Lab</div>
+            <div class="project-header">
+              <div class="project-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <span class="project-tag">IIT Madras</span>
+            </div>
             <h3>Real-Time EV Powertrain Modeling &amp; PID Control</h3>
-            <p>Developed a forward-looking MATLAB/Simulink EV powertrain model based on the Chevy Spark EV and 1st-gen Nissan LEAF (24 kWh Li-ion PMSM). Tuned PID controllers across four standard drive cycles.</p>
+            <p>Forward-looking MATLAB/Simulink EV powertrain model based on the Chevy Spark EV and 1st-gen Nissan LEAF (24 kWh Li-ion PMSM). Tuned PID controllers across four standard drive cycles.</p>
             <div class="tech-tags">
               <span class="tech-tag">MATLAB</span>
               <span class="tech-tag">Simulink</span>
               <span class="tech-tag">PID Control</span>
-              <span class="tech-tag">EV Powertrain</span>
+              <span class="tech-tag">PMSM</span>
             </div>
           </div>
           <a href="https://github.com/sarkaranu123/EV-Powertrain-Simulink-Model" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub &rarr;</a>
         </div>
 
         <!-- Project 2 -->
-        <div class="project-card">
+        <div class="project-card" data-category="control cad">
           <div>
-            <div class="project-tag">Ongoing &bull; IIEST Shibpur</div>
-            <h3>Vibration-Driven Stick-Slip Capsule Robot (Vibrobot)</h3>
-            <p>Built open-loop and closed-loop Simulink dynamics featuring adaptive super-twisting control, modeled the full SolidWorks CAD assembly (capsule shell, moving mass, end caps), and prototyped hardware using Arduino UNO.</p>
+            <div class="project-header">
+              <div class="project-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+              </div>
+              <span class="project-tag">Ongoing Prototype</span>
+            </div>
+            <h3>Stick-Slip Capsule Robot (Vibrobot)</h3>
+            <p>Built open-loop and closed-loop Simulink dynamics featuring adaptive super-twisting control, modeled the full SolidWorks CAD assembly (capsule shell, moving mass, end caps), and prototyped hardware with Arduino UNO.</p>
             <div class="tech-tags">
               <span class="tech-tag">Simulink</span>
               <span class="tech-tag">SolidWorks</span>
@@ -473,124 +636,129 @@
               <span class="tech-tag">Adaptive Control</span>
             </div>
           </div>
-          <span class="project-link" style="color: var(--text-muted);">CAD &amp; Control Prototype</span>
+          <span class="project-link" style="color: var(--text-muted);">CAD &amp; Control Hardware</span>
         </div>
 
         <!-- Project 3 -->
-        <div class="project-card">
+        <div class="project-card" data-category="cad">
           <div>
-            <div class="project-tag">BSERC Def-Space Internship</div>
+            <div class="project-header">
+              <div class="project-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+              </div>
+              <span class="project-tag">BSERC Internship</span>
+            </div>
             <h3>Tail-Sitting VTOL UAV Design &amp; Analysis</h3>
             <p>Executed a 6-week conceptual design workflow covering mission sizing, MATLAB scripting, XFLR5 aerodynamic analysis, and SolidWorks CAD modeling with structural simulation.</p>
             <div class="tech-tags">
               <span class="tech-tag">MATLAB</span>
               <span class="tech-tag">XFLR5</span>
               <span class="tech-tag">SolidWorks</span>
-              <span class="tech-tag">Aerodynamics</span>
+              <span class="tech-tag">Static FEA</span>
             </div>
           </div>
           <span class="project-link" style="color: var(--text-muted);">Conceptual Design &amp; FEA</span>
         </div>
 
         <!-- Project 4 -->
-        <div class="project-card">
+        <div class="project-card" data-category="thermo">
           <div>
-            <div class="project-tag">HP Power Lab 3.0</div>
+            <div class="project-header">
+              <div class="project-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              </div>
+              <span class="project-tag">HP Power Lab 3.0</span>
+            </div>
             <h3>Low-Grade Waste Heat Recovery ORC</h3>
-            <p>Designed a modular parallel-bypass Organic Rankine Cycle (ORC) using R1233zd(E) to recover low-grade waste heat (90&deg;C–150&deg;C) from CDU overhead vapor streams at HPCL Rajasthan Refinery Limited (HRRL), Barmer.</p>
+            <p>Modular parallel-bypass Organic Rankine Cycle using R1233zd(E) to recover low-grade waste heat (90&deg;C–150&deg;C) from CDU overhead vapor streams at HPCL Rajasthan Refinery Limited (HRRL), Barmer.</p>
             <div class="tech-tags">
               <span class="tech-tag">Thermodynamics</span>
               <span class="tech-tag">ORC</span>
               <span class="tech-tag">R1233zd(E)</span>
-              <span class="tech-tag">Process Pitch</span>
             </div>
           </div>
-          <span class="project-link" style="color: var(--text-muted);">Technical Proposal</span>
+          <span class="project-link" style="color: var(--text-muted);">Refinery Pitch Proposal</span>
         </div>
 
         <!-- Project 5 -->
-        <div class="project-card">
+        <div class="project-card" data-category="thermo">
           <div>
-            <div class="project-tag">3rd-Semester Minor Project</div>
+            <div class="project-header">
+              <div class="project-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+              </div>
+              <span class="project-tag">Minor Project</span>
+            </div>
             <h3>Renewable Energy Hybrid Vehicle</h3>
-            <p>Developed a conceptual hybrid vehicle architecture integrating solar, wind, and complementary renewable energy harvesting systems at IIEST Shibpur.</p>
+            <p>3rd-semester minor project at IIEST Shibpur exploring a conceptual hybrid vehicle architecture integrating solar, wind, and complementary renewable energy harvesting systems.</p>
             <div class="tech-tags">
-              <span class="tech-tag">Hybrid Vehicles</span>
+              <span class="tech-tag">Hybrid Vehicle</span>
               <span class="tech-tag">Solar &amp; Wind</span>
-              <span class="tech-tag">Mechanical Design</span>
+              <span class="tech-tag">System Design</span>
             </div>
           </div>
           <span class="project-link" style="color: var(--text-muted);">Academic Minor Project</span>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- Experience Section -->
-  <section id="experience">
+  <section id="experience" class="reveal">
     <div class="container">
-      <h2 class="section-title">Experience, Talks &amp; <span>Leadership</span></h2>
-      <p class="section-desc">Research internships, technical talks, and departmental representation.</p>
+      <div class="section-eyebrow">03 / Journey</div>
+      <h2 class="section-title">Experience, Talks &amp; Leadership</h2>
+      <p class="section-desc">Research internships, technical speaking engagements, and departmental representation.</p>
       <div class="timeline">
-
         <div class="timeline-item">
           <div class="timeline-date">Dec 2026</div>
           <h3>Explore Engineering (Virtual Experience)</h3>
           <div class="timeline-org">GE Aerospace (Forage)</div>
           <p>Analyzed next-generation aviation energy sources and propulsion trade-offs (bypass ratio and compression ratio optimization).</p>
         </div>
-
         <div class="timeline-item">
           <div class="timeline-date">Nov 2026</div>
           <h3>Aerospace &amp; Def-Space Autumn Intern</h3>
           <div class="timeline-org">Bharat Space Education Research Centre (BSERC)</div>
           <p>Completed a 6-week internship focused on conceptual sizing, aerodynamics, and CAD/structural modeling of a tail-sitting VTOL UAV.</p>
         </div>
-
         <div class="timeline-item">
           <div class="timeline-date">Oct 2026</div>
           <h3>Speaker — IMechE Speak Out for Engineering (SOfE) 2026</h3>
           <div class="timeline-org">Institution of Mechanical Engineers (Student Affiliate)</div>
-          <p>Delivered a technical presentation on Passive Daytime Radiative Cooling (PDRC): <em>"Freezing in the Sun: How to Cool Buildings Using Deep Space as a Heat Sink."</em></p>
+          <p>Delivered a technical talk on Passive Daytime Radiative Cooling (PDRC): <em>"Freezing in the Sun: How to Cool Buildings Using Deep Space as a Heat Sink."</em></p>
         </div>
-
         <div class="timeline-item">
           <div class="timeline-date">May 2026 – June 2026</div>
           <h3>Summer Research Intern</h3>
           <div class="timeline-org">SMART Lab, Dept. of Engineering Design, IIT Madras</div>
           <p>Supervised by Prof. Atriya Biswas. Built and tuned a forward-looking real-time EV powertrain Simulink model across four drive cycles.</p>
         </div>
-
         <div class="timeline-item">
           <div class="timeline-date">2026 – Present</div>
           <h3>Departmental Representative</h3>
           <div class="timeline-org">Alumni Networking Program, Mechanical Engineering, IIEST Shibpur</div>
           <p>Co-hosted the SIG alumni career webinar <em>"From Shibpur to Calgary — Pursuing a Master's in Canada"</em> and coordinate alumni outreach.</p>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- Skills Section -->
-  <section id="skills">
+  <section id="skills" class="reveal">
     <div class="container">
-      <h2 class="section-title">Technical <span>Skills</span></h2>
-      <p class="section-desc">Tools, languages, and core engineering domains I work with regularly.</p>
+      <div class="section-eyebrow">04 / Toolkit</div>
+      <h2 class="section-title">Technical Skills</h2>
+      <p class="section-desc">Software, languages, and core engineering domains I use regularly.</p>
       <div class="skills-grid">
-
         <div class="skill-box">
-          <h3>CAD &amp; Simulation</h3>
+          <h3>// CAD &amp; Simulation</h3>
           <div class="tech-tags">
             <span class="tech-tag">SolidWorks</span>
             <span class="tech-tag">ANSYS Fluent</span>
             <span class="tech-tag">XFLR5</span>
           </div>
         </div>
-
         <div class="skill-box">
-          <h3>Modeling &amp; Control</h3>
+          <h3>// Modeling &amp; Control</h3>
           <div class="tech-tags">
             <span class="tech-tag">MATLAB</span>
             <span class="tech-tag">Simulink</span>
@@ -598,9 +766,8 @@
             <span class="tech-tag">Adaptive Control</span>
           </div>
         </div>
-
         <div class="skill-box">
-          <h3>Programming &amp; Embedded</h3>
+          <h3>// Code &amp; Embedded</h3>
           <div class="tech-tags">
             <span class="tech-tag">C++</span>
             <span class="tech-tag">Python (ReportLab)</span>
@@ -608,32 +775,29 @@
             <span class="tech-tag">DSA (LeetCode)</span>
           </div>
         </div>
-
         <div class="skill-box">
-          <h3>Core Mechanical</h3>
+          <h3>// Core Mechanical</h3>
           <div class="tech-tags">
             <span class="tech-tag">Thermodynamics</span>
             <span class="tech-tag">Fluid Mechanics</span>
             <span class="tech-tag">Heat Transfer</span>
             <span class="tech-tag">Machine Design</span>
-            <span class="tech-tag">Theory of Machines</span>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section id="contact">
+  <section id="contact" class="reveal">
     <div class="container">
       <div class="contact-box">
-        <h2 class="section-title">Let's <span>Connect</span></h2>
+        <div class="section-eyebrow" style="margin-bottom: 0.5rem;">05 / Reach Out</div>
+        <h2 class="section-title">Let's Connect</h2>
         <p>Interested in discussing EV powertrains, robotics control, UAV design, or Summer 2027 core mechanical &amp; R&amp;D internship opportunities? Feel free to reach out.</p>
         <div class="btn-group" style="justify-content: center;">
           <a href="https://github.com/sarkaranu123" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub</a>
-          <a href="https://www.linkedin.com/in/anubhab-sarkar-42064a427" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
-          <a href="mailto:sarkaranubhab15@gmail.com" class="btn btn-outline">Email Me</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
+          <a href="mailto:anubhab.sarkar@example.com" class="btn btn-outline">Email Me</a>
         </div>
       </div>
     </div>
@@ -643,5 +807,64 @@
     <p>&copy; 2026 Anubhab Sarkar &bull; IIEST Shibpur</p>
   </footer>
 
+  <script>
+    // Typewriter effect
+    const phrases = [
+      "EV Powertrain Modeling & Control",
+      "Vibration-Driven Robotics (Vibrobot)",
+      "UAV Conceptual Sizing & CAD/FEA",
+      "Thermodynamics & Waste Heat Recovery"
+    ];
+    let pIndex = 0, cIndex = 0, isDeleting = false;
+    const typeEl = document.getElementById("typewriter");
+
+    function typeLoop() {
+      const current = phrases[pIndex];
+      if (!isDeleting) {
+        typeEl.textContent = current.substring(0, cIndex + 1);
+        cIndex++;
+        if (cIndex === current.length) {
+          isDeleting = true;
+          setTimeout(typeLoop, 1800);
+          return;
+        }
+      } else {
+        typeEl.textContent = current.substring(0, cIndex - 1);
+        cIndex--;
+        if (cIndex === 0) {
+          isDeleting = false;
+          pIndex = (pIndex + 1) % phrases.length;
+        }
+      }
+      setTimeout(typeLoop, isDeleting ? 40 : 75);
+    }
+    typeLoop();
+
+    // Project filter
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          const cats = card.dataset.category.split(" ");
+          card.style.display = (filter === "all" || cats.includes(filter)) ? "flex" : "none";
+        });
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
+
